@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>voxe 2.0 — VK · MAX · Telegram в одном приложении</title>
+<title>voxe 2.1 — VK · MAX · Telegram в одном приложении</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; background: #000; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
@@ -14,17 +14,33 @@
           border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 20px; padding: 8px 16px; font-size: 14px;
           cursor: pointer; font-family: inherit; }
   #main { display: none; min-height: 100vh; min-height: 100dvh; background: #F2B58A; color: #000;
-          align-items: center; justify-content: center; text-align: center; padding: 28px 20px; }
+          align-items: center; justify-content: center; text-align: center; padding: 26px 20px; }
   #main.show { display: flex; flex-direction: column; }
-  .logo { width: 110px; height: 110px; }
-  h1 { font-size: clamp(38px, 8vw, 68px); letter-spacing: 0.04em; margin-top: 12px; }
-  .sub { font-size: clamp(15px, 2.4vw, 20px); color: #3A2418; margin-top: 8px; }
-  .install { display: inline-block; margin-top: 32px; background: #000; color: #fff; text-decoration: none;
-             font-size: 20px; font-weight: 700; padding: 18px 56px; border-radius: 30px; letter-spacing: 0.02em;
+  .logo-btn { background: none; border: none; padding: 0; cursor: pointer; line-height: 0;
+              -webkit-tap-highlight-color: transparent; }
+  .logo { width: 104px; height: 104px; display: block; transition: filter 0.45s ease, transform 0.45s ease;
+          filter: drop-shadow(0 0 12px rgba(255, 46, 138, 0.7)) drop-shadow(0 0 32px rgba(122, 60, 255, 0.5));
+          animation: glowPulse 2.4s ease-in-out infinite; }
+  .logo-btn.vi .logo { filter: none; animation: none; transform: scale(1.04); }
+  @keyframes glowPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.84; } }
+  h1 { font-size: clamp(38px, 8vw, 64px); letter-spacing: 0.04em; margin-top: 10px; }
+  .sub { font-size: clamp(15px, 2.4vw, 19px); color: #3A2418; margin-top: 6px; }
+  .install { display: inline-block; margin-top: 24px; background: #000; color: #fff; text-decoration: none;
+             font-size: 19px; font-weight: 700; padding: 16px 52px; border-radius: 28px; letter-spacing: 0.02em;
              cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .install:active { background: #2A1B12; }
-  .meta { margin-top: 14px; font-size: 13px; color: #6B4A32; }
-  .replay { margin-top: 22px; font-size: 14px; color: #3A2418; background: none; border: none;
+  .meta { margin-top: 12px; font-size: 13px; color: #6B4A32; }
+  .gta { margin-top: 28px; padding: 16px 18px 20px; border: 2px solid #1B0A2A; border-radius: 22px;
+         background: linear-gradient(135deg, #1B0A2A, #2A0B3D); color: #fff; max-width: 340px; width: 100%;
+         display: flex; flex-direction: column; align-items: center; }
+  .gta img { width: 76px; height: 76px; display: block; }
+  .gta-title { font-size: 21px; font-weight: 800; letter-spacing: 0.04em; margin-top: 2px;
+               background: linear-gradient(90deg, #FF2E8A, #B05CFF, #48D0FF);
+               -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .gta-sub { font-size: 13px; color: #C9B5E6; margin-top: 4px; }
+  .gta .install { margin-top: 14px; font-size: 16px; padding: 14px 36px;
+                  background: linear-gradient(90deg, #FF2E8A, #7A3CFF); }
+  .replay { margin-top: 20px; font-size: 14px; color: #3A2418; background: none; border: none;
             text-decoration: underline; cursor: pointer; font-family: inherit; }
 </style>
 </head>
@@ -35,13 +51,23 @@
   </section>
 
   <main id="main">
-    <svg class="logo" viewBox="0 0 120 120" aria-label="voxe">
-      <polygon points="24,22 46,22 60,70 74,22 96,22 68,100 52,100" fill="#000"/>
-    </svg>
-    <h1>voxe 2.0</h1>
+    <button class="logo-btn" id="egg" type="button" title="voxe" aria-label="voxe">
+      <img class="logo" id="eggImg" src="logo-v.png" alt="voxe">
+    </button>
+    <h1>voxe 2.1</h1>
     <p class="sub">VK · MAX · Telegram в одном приложении</p>
-    <a class="install" id="install" href="voxe-2.0.apk" download="voxe-2.0.apk">Установить</a>
-    <p class="meta">Android 10–17 · version 2.0</p>
+    <a class="install" id="install" href="voxe-2.1.apk" download="voxe-2.1.apk">Установить</a>
+    <p class="meta">Android 10–17 · version 2.1</p>
+
+    <div class="gta">
+      <img src="logo-vi.png" alt="VI">
+      <div class="gta-title">XDLauncher</div>
+      <div class="gta-sub">GTA 6 — лаунчер (без файла игры)</div>
+      <a class="install" id="install-gta"
+         href="https://github.com/nikitosiktrololowka-beep/voxe/releases/download/v2.1/XDLauncher-0.0.23-beta-Winlator-11.3.apk"
+         download="XDLauncher-0.0.23-beta-Winlator-11.3.apk">Установить XDLauncher</a>
+    </div>
+
     <button class="replay" type="button" id="replay">Смотреть ролик ещё раз</button>
   </main>
 
@@ -52,6 +78,8 @@
   var video = document.getElementById('ad');
   var skip = document.getElementById('skip');
   var replay = document.getElementById('replay');
+  var egg = document.getElementById('egg');
+  var eggImg = document.getElementById('eggImg');
   var done = false;
   var fallbackTimer = null;
 
@@ -72,8 +100,14 @@
     }, 1200);
   }
 
+  function resetEgg() {
+    egg.classList.remove('vi');
+    eggImg.src = 'logo-v.png';
+  }
+
   function startAd() {
     done = false;
+    resetEgg();
     main.classList.remove('show');
     intro.classList.remove('hidden');
     try { video.currentTime = 0; } catch (e) {}
@@ -87,6 +121,13 @@
   video.addEventListener('playing', function () { clearTimeout(fallbackTimer); });
   skip.addEventListener('click', function () { try { video.pause(); } catch (e) {} showMain(); });
   replay.addEventListener('click', startAd);
+
+  // Пасхалка: V слегка светится цветом VI; клик — превращается в VI, свечение пропадает.
+  egg.addEventListener('click', function () {
+    if (egg.classList.contains('vi')) return;
+    eggImg.src = 'logo-vi.png';
+    egg.classList.add('vi');
+  });
 
   var p = video.play();
   if (p && p.catch) p.catch(function () {});
